@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "label": "Home",
+      "items": [
+        { "title": "Overview", "href": "/admin/dashboard", "icon": "📊" }
+      ]
+    },
+    {
+      "label": "Workflow",
+      "items": [
+        { "title": "Article Manager", "href": "/admin/workflow/article", "icon": "📝" },
+        { "title": "Media Manager", "href": "/admin/workflow/media", "icon": "🖼️" },
+        { "title": "Hashtag Manager", "href": "/admin/workflow/hashtags", "icon": "#️⃣" },
+        { "title": "Link Manager", "href": "/admin/workflow/links", "icon": "🔗" },
+        { "title": "Timing Manager", "href": "/admin/workflow/timing", "icon": "🗓️" },
+        { "title": "Publishing Manager", "href": "/admin/workflow/publishing", "icon": "🚀" }
+      ]
+    },
+    {
+      "label": "Users",
+      "items": [
+        { "title": "Profile", "href": "/admin/preferences/profile", "icon": "👤" },
+        { "title": "Notifications", "href": "/admin/preferences/notifications", "icon": "🔔" }
+      ]
+    },
+    {
+      "label": "Global Settings",
+      "items": [
+        { "title": "Users", "href": "/admin/settings/users", "icon": "👥" },
+        { "title": "Roles & Permissions", "href": "/admin/settings/roles", "icon": "🛡️" },
+        { "title": "Tiers & Limits", "href": "/admin/settings/tiers", "icon": "💳" },
+        { "title": "Pricing", "href": "/admin/settings/pricing", "icon": "🏷️" },
+        { "title": "System Settings", "href": "/admin/settings/system", "icon": "⚙️" }
+      ]
+    }
+  ]
+}

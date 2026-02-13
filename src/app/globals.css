@@ -1,0 +1,164 @@
+/* ============================================================
+   GLOBAL IMPORTS (must exist)
+============================================================ */
+
+@import "../styles/brand-typography.css";
+@import "../styles/themes.css";
+@import "../styles/sidebar-tokens.css";
+
+/* ============================================================
+   GUARANTEED BASE TOKENS (SINGLE SOURCE OF TRUTH)
+============================================================ */
+
+:root {
+  /* ============================================================
+     VARIABLE NORMALIZATION (CRITICAL)
+     Maps theme variable --text → app variable --foreground
+  ============================================================ */
+  --foreground: var(--text);
+
+  color-scheme: light;
+
+  /* Core */
+  --bg: #eff0f1;
+  --surface: #ffffff;
+  --surface-soft: #f3f6fb;
+
+  --muted: rgba(1, 9, 34, 0.6);
+
+  --primary: #0132a0;
+  --border: rgba(4, 30, 73, 0.15);
+  --shadow: 0 10px 28px rgba(2, 6, 23, 0.08);
+  --radius: 16px;
+
+  /* Sidebar (fallback-safe) */
+  --sidebar-bg: #0b1220;
+  --sidebar-primary-btn: #0132a0;
+  --sidebar-primary-btn-text: #ffffff;
+  --sidebar-primary-btn-frame: #0132a0;
+
+  --sidebar-menu-title-btn: #111827;
+  --sidebar-menu-title-btn-text: #ffffff;
+  --sidebar-menu-title-btn-frame: #1f2937;
+
+  --sidebar-menu-btn: #020617;
+  --sidebar-menu-btn-text: #e5e7eb;
+  --sidebar-menu-btn-frame: #1f2937;
+}
+
+/* ============================================================
+   BASE RESET
+============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  line-height: 1.45;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+============================================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+p,
+span,
+label,
+input,
+textarea,
+select {
+  color: var(--foreground);
+}
+
+small,
+.ui-muted {
+  color: var(--muted);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* ============================================================
+   COMMON UI
+============================================================ */
+
+.ui-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+button,
+.ui-btn,
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 6px 10px;
+  min-height: 28px;
+
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.2;
+
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+}
+
+/* ============================================================
+   DARK THEME OVERRIDES
+============================================================ */
+
+html[data-theme$="-dark"] {
+  --foreground: var(--text);
+  --muted: rgba(249, 250, 251, 0.7);
+  --border: rgba(255, 255, 255, 0.18);
+}
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.admin-shell .sidebar {
+  background: var(--sidebar-bg);
+}

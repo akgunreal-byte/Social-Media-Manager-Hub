@@ -1,0 +1,18 @@
+:root{
+  --sidebar-bg: var(--primary);
+
+  /* App + Admin */
+  --sidebar-primary-btn: transparent;
+  --sidebar-primary-btn-text: #ffffff;
+  --sidebar-primary-btn-frame: transparent;
+
+  /* Menu title */
+  --sidebar-menu-title-btn: #f7f3e8;
+  --sidebar-menu-title-btn-text: var(--primary);
+  --sidebar-menu-title-btn-frame: var(--primary);
+
+  /* Menu buttons */
+  --sidebar-menu-btn: transparent;
+  --sidebar-menu-btn-text: var(--primary);
+  --sidebar-menu-btn-frame: transparent;
+}

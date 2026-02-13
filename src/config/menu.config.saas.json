@@ -1,0 +1,204 @@
+{
+  "version": "2.0.0",
+  "description": "SaaS Menu System - One source of truth for all navigation",
+  "menus": [
+    {
+      "section": "Create",
+      "label": "Create",
+      "order": 1,
+      "minRole": "user",
+      "items": [
+        {
+          "id": "articles",
+          "label": "Article Manager",
+          "route": "/admin/workflow/article",
+          "icon": "📝",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Paste & chunk long articles, recall later"
+        },
+        {
+          "id": "media",
+          "label": "Media Manager",
+          "route": "/admin/workflow/media",
+          "icon": "🖼️",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Manage images and media assets"
+        },
+        {
+          "id": "hashtags",
+          "label": "Hashtag Manager",
+          "route": "/admin/workflow/hashtags",
+          "icon": "#️⃣",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Generate and manage hashtags"
+        }
+      ]
+    },
+    {
+      "section": "Publish",
+      "label": "Publish",
+      "order": 2,
+      "minRole": "user",
+      "items": [
+        {
+          "id": "links",
+          "label": "Link Manager",
+          "route": "/admin/workflow/links",
+          "icon": "🔗",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["pro"],
+          "lockable": true,
+          "description": "Manage links and references"
+        },
+        {
+          "id": "timing",
+          "label": "Timing Manager",
+          "route": "/admin/workflow/timing",
+          "icon": "🗓️",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["pro"],
+          "lockable": true,
+          "description": "Calendar + scheduling rules + queue"
+        },
+        {
+          "id": "publishing",
+          "label": "Publishing Manager",
+          "route": "/admin/workflow/publishing",
+          "icon": "🚀",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["pro"],
+          "lockable": true,
+          "description": "Finalize and publish content"
+        }
+      ]
+    },
+    {
+      "section": "Tools",
+      "label": "Tools",
+      "order": 3,
+      "minRole": "user",
+      "items": [
+        {
+          "id": "activity",
+          "label": "Activity Log",
+          "route": "/admin/activity",
+          "icon": "📊",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "View all your activities"
+        }
+      ]
+    },
+    {
+      "section": "Account",
+      "label": "Account",
+      "order": 4,
+      "minRole": "user",
+      "items": [
+        {
+          "id": "profile",
+          "label": "Profile",
+          "route": "/admin/preferences/profile",
+          "icon": "👤",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Your profile & account info"
+        },
+        {
+          "id": "notifications",
+          "label": "Notifications",
+          "route": "/admin/preferences/notifications",
+          "icon": "🔔",
+          "roles": ["user", "admin", "superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Alerts and preferences"
+        }
+      ]
+    },
+    {
+      "section": "Admin",
+      "label": "Admin",
+      "order": 5,
+      "minRole": "admin",
+      "items": [
+        {
+          "id": "workspace",
+          "label": "Workspace Settings",
+          "route": "/admin/workspace",
+          "icon": "🏢",
+          "roles": ["admin", "superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Manage workspace"
+        },
+        {
+          "id": "platforms",
+          "label": "Platform Settings",
+          "route": "/admin/settings/platforms",
+          "icon": "🔧",
+          "roles": ["admin", "superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Connect and manage platforms"
+        }
+      ]
+    },
+    {
+      "section": "Control",
+      "label": "Control",
+      "order": 6,
+      "minRole": "superadmin",
+      "items": [
+        {
+          "id": "roles",
+          "label": "Roles & Permissions",
+          "route": "/admin/settings/roles",
+          "icon": "🛡️",
+          "roles": ["superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Manage user roles"
+        },
+        {
+          "id": "tiers",
+          "label": "Tiers & Limits",
+          "route": "/admin/settings/tiers",
+          "icon": "💳",
+          "roles": ["superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Define pricing tiers"
+        },
+        {
+          "id": "pricing",
+          "label": "Pricing Plans",
+          "route": "/admin/settings/pricing",
+          "icon": "🏷️",
+          "roles": ["superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "Manage pricing"
+        },
+        {
+          "id": "system-settings",
+          "label": "System Settings",
+          "route": "/admin/settings/system",
+          "icon": "⚙️",
+          "roles": ["superadmin"],
+          "tiers": ["free", "pro"],
+          "lockable": false,
+          "description": "System configuration"
+        }
+      ]
+    }
+  ]
+}

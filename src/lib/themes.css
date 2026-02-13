@@ -1,0 +1,302 @@
+/* ============================================================
+   THEME LIBRARY + SIDEBAR TOKENS
+============================================================ */
+
+/* ========= UNIVERSAL SIDEBAR TOKEN DEFAULTS ========= */
+
+:root{
+  /* Sidebar background */
+  --sidebar-bg: var(--primary);
+
+  /* Primary buttons (App + Admin) */
+  --sidebar-primary-btn: transparent;
+  --sidebar-primary-btn-text: var(--primary);
+  --sidebar-primary-btn-frame: var(--primary);
+
+  /* Menu title buttons */
+  --sidebar-menu-title-btn: #f7f3e8; /* ivory */
+  --sidebar-menu-title-btn-text: var(--primary);
+  --sidebar-menu-title-btn-frame: var(--primary);
+
+  /* Menu buttons */
+  --sidebar-menu-btn: transparent;
+  --sidebar-menu-btn-text: var(--primary);
+  --sidebar-menu-btn-frame: var(--primary);
+}
+
+/* ============================================================
+   THEME COLORS (UNCHANGED)
+============================================================ */
+
+/* ---------- SUNSET ---------- */
+
+html[data-theme="sunset-light"]{
+  --bg:#fff1e6;
+  --surface:#ffffff;
+  --surface-soft:#ffe1cc;
+  --text:#3a1200;
+  --muted:#9b4a1f;
+  --primary:#ff7a18;
+  --border:#ffd0a8;
+  --shadow:0 10px 26px rgba(0,0,0,.12);
+}
+
+html[data-theme="sunset-dark"]{
+  color-scheme:dark;
+  --bg:#1a0a02;
+  --surface:#2a1206;
+  --surface-soft:#3a1b0a;
+  --text:#ffe8d6;
+  --muted:#ffb98a;
+  --primary:#ff7a18;
+  --border:#5a2b12;
+  --shadow:0 12px 30px rgba(0,0,0,.55);
+}
+
+/* ---------- MIDNIGHT ---------- */
+
+html[data-theme="midnight-light"]{
+  --bg:#eef2ff;
+  --surface:#ffffff;
+  --surface-soft:#e0e7ff;
+  --text:#0a102b;
+  --muted:#4b5aa6;
+  --primary:#6366f1;
+  --border:#c7d2fe;
+  --shadow:0 10px 26px rgba(0,0,0,.1);
+}
+
+html[data-theme="midnight-dark"]{
+  color-scheme:dark;
+  --bg:#050814;
+  --surface:#0b1028;
+  --surface-soft:#12184a;
+  --text:#e6e9ff;
+  --muted:#9aa4ff;
+  --primary:#6366f1;
+  --border:#232a6d;
+  --shadow:0 14px 36px rgba(0,0,0,.6);
+}
+
+/* ---------- ROSE ---------- */
+
+html[data-theme="rose-light"]{
+  --bg:#fff0f6;
+  --surface:#ffffff;
+  --surface-soft:#ffd6e8;
+  --text:#3b0a1a;
+  --muted:#a03b66;
+  --primary:#e11d48;
+  --border:#ffb3d1;
+  --shadow:0 10px 26px rgba(0,0,0,.12);
+}
+
+html[data-theme="rose-dark"]{
+  color-scheme:dark;
+  --bg:#16050b;
+  --surface:#260a14;
+  --surface-soft:#3b1320;
+  --text:#ffe4ee;
+  --muted:#ff9fc1;
+  --primary:#e11d48;
+  --border:#5a1e31;
+  --shadow:0 12px 30px rgba(0,0,0,.55);
+}
+
+/* ---------- DESERT ---------- */
+
+html[data-theme="desert-light"]{
+  --bg:#fdf6e3;
+  --surface:#ffffff;
+  --surface-soft:#f7e8c6;
+  --text:#4a3412;
+  --muted:#8b6a3c;
+  --primary:#d97706;
+  --border:#ecd7a2;
+  --shadow:0 10px 26px rgba(0,0,0,.12);
+}
+
+html[data-theme="desert-dark"]{
+  color-scheme:dark;
+  --bg:#1a140a;
+  --surface:#2b210f;
+  --surface-soft:#3a2d14;
+  --text:#fcefd3;
+  --muted:#d1b07a;
+  --primary:#d97706;
+  --border:#56401b;
+  --shadow:0 12px 30px rgba(0,0,0,.55);
+}
+
+/* ---------- LAVENDER ---------- */
+
+html[data-theme="lavender-light"]{
+  --bg:#f5f3ff;
+  --surface:#ffffff;
+  --surface-soft:#ebe7ff;
+  --text:#1e123b;
+  --muted:#6a5aa8;
+  --primary:#8b5cf6;
+  --border:#d9ccff;
+  --shadow:0 10px 26px rgba(0,0,0,.1);
+}
+
+html[data-theme="lavender-dark"]{
+  color-scheme:dark;
+  --bg:#0c0818;
+  --surface:#151028;
+  --surface-soft:#1e1640;
+  --text:#f0ecff;
+  --muted:#b3a7ff;
+  --primary:#8b5cf6;
+  --border:#322863;
+  --shadow:0 14px 36px rgba(0,0,0,.6);
+}
+
+/* ---------- MINT ---------- */
+
+html[data-theme="mint-light"]{
+  --bg:#ecfdf5;
+  --surface:#ffffff;
+  --surface-soft:#d1fae5;
+  --text:#022c22;
+  --muted:#4f9b86;
+  --primary:#10b981;
+  --border:#a7f3d0;
+  --shadow:0 10px 26px rgba(0,0,0,.1);
+}
+
+html[data-theme="mint-dark"]{
+  color-scheme:dark;
+  --bg:#041611;
+  --surface:#0a2a21;
+  --surface-soft:#12382c;
+  --text:#e6fff7;
+  --muted:#8fe5c6;
+  --primary:#10b981;
+  --border:#1e5b46;
+  --shadow:0 12px 30px rgba(0,0,0,.45);
+}
+
+/* ---------- CHARCOAL ---------- */
+
+html[data-theme="charcoal-light"]{
+  --bg:#f3f4f6;
+  --surface:#ffffff;
+  --surface-soft:#e5e7eb;
+  --text:#111827;
+  --muted:#6b7280;
+  --primary:#374151;
+  --border:#d1d5db;
+  --shadow:0 10px 26px rgba(0,0,0,.1);
+}
+
+html[data-theme="charcoal-dark"]{
+  color-scheme:dark;
+  --bg:#030712;
+  --surface:#111827;
+  --surface-soft:#1f2933;
+  --text:#f9fafb;
+  --muted:#9ca3af;
+  --primary:#6b7280;
+  --border:#374151;
+  --shadow:0 14px 36px rgba(0,0,0,.6);
+}
+
+/* ---------- SKY ---------- */
+
+html[data-theme="sky-light"]{
+  --bg:#f0f9ff;
+  --surface:#ffffff;
+  --surface-soft:#e0f2fe;
+  --text:#022c4f;
+  --muted:#5b93c4;
+  --primary:#0ea5e9;
+  --border:#bae6fd;
+  --shadow:0 10px 26px rgba(0,0,0,.1);
+}
+
+html[data-theme="sky-dark"]{
+  color-scheme:dark;
+  --bg:#02111d;
+  --surface:#06233b;
+  --surface-soft:#0a3557;
+  --text:#e6f6ff;
+  --muted:#9bc9ef;
+  --primary:#0ea5e9;
+  --border:#14527f;
+  --shadow:0 12px 30px rgba(0,0,0,.45);
+}
+
+/* ---------- NEON ---------- */
+
+html[data-theme="neon-light"]{
+  --bg:#fdfcff;
+  --surface:#ffffff;
+  --surface-soft:#f3f0ff;
+  --text:#12002b;
+  --muted:#6f5bb5;
+  --primary:#a855f7;
+  --border:#e5d9ff;
+  --shadow:0 10px 26px rgba(0,0,0,.1);
+}
+
+html[data-theme="neon-dark"]{
+  color-scheme:dark;
+  --bg:#090014;
+  --surface:#140024;
+  --surface-soft:#1f003b;
+  --text:#f5e9ff;
+  --muted:#c5a7ff;
+  --primary:#a855f7;
+  --border:#3a1366;
+  --shadow:0 14px 36px rgba(0,0,0,.6);
+}
+
+/* ============================================================
+   SIDEBAR UI (TOKEN DRIVEN)
+============================================================ */
+
+.admin-shell .sidebar{
+  background: var(--sidebar-bg);
+  padding: 12px;
+}
+
+/* Primary buttons */
+
+.admin-shell .sidebar .primary-btn{
+  background: var(--sidebar-primary-btn);
+  color: var(--sidebar-primary-btn-text);
+  border: 1px solid var(--sidebar-primary-btn-frame);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+/* Menu title buttons */
+
+.admin-shell .sidebar .menu-title-btn{
+  background: var(--sidebar-menu-title-btn);
+  color: var(--sidebar-menu-title-btn-text);
+  border: 1px solid var(--sidebar-menu-title-btn-frame);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+/* Menu buttons */
+
+.admin-shell .sidebar .menu-btn{
+  background: var(--sidebar-menu-btn);
+  color: var(--sidebar-menu-btn-text);
+  border: 1px solid var(--sidebar-menu-btn-frame);
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+/* Hover polish */
+
+.admin-shell .sidebar .primary-btn:hover,
+.admin-shell .sidebar .menu-btn:hover{
+  background: color-mix(in srgb,var(--primary) 12%,transparent 88%);
+}

@@ -1,0 +1,383 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ───────────────── HELPERS ───────────────── */
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Global admin: users/{uid}.role == "admin"
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && (userDoc().role == "admin");
+    }
+
+    function hasString(field) {
+      return (field in request.resource.data)
+        && request.resource.data[field] is string
+        && request.resource.data[field].size() > 0;
+    }
+
+    function hasOptionalString(field) {
+      return !(field in request.resource.data)
+        || request.resource.data[field] is string;
+    }
+
+    function hasOptionalList(field) {
+      return !(field in request.resource.data)
+        || request.resource.data[field] is list;
+    }
+
+    /* ───────── Legacy validation helpers (safe defaults) ───────── */
+
+    function validPartNumber() {
+      return !('partNumber' in request.resource.data)
+        || (request.resource.data.partNumber is int
+            && request.resource.data.partNumber >= 1
+            && request.resource.data.partNumber <= 200);
+    }
+
+    function validCreatedAt() {
+      return !('createdAt' in request.resource.data)
+        || (request.resource.data.createdAt is timestamp
+            || request.resource.data.createdAt is string);
+    }
+
+    function validArticleWrite() {
+      // Keep it permissive enough to avoid blocking existing clients
+      return hasOptionalString('title')
+        && hasOptionalString('content')
+        && hasOptionalString('groupId')
+        && validPartNumber()
+        && hasOptionalList('keywords')
+        && validCreatedAt();
+    }
+
+    /* ───────── TEAM HELPERS (NEW SCHEMA) ───────── */
+
+    function teamMemberPath(teamId, uid) {
+      return /databases/$(database)/documents/teams/$(teamId)/members/$(uid);
+    }
+
+    function isTeamMember(teamId) {
+      return isSignedIn()
+        && exists(teamMemberPath(teamId, request.auth.uid))
+        && get(teamMemberPath(teamId, request.auth.uid)).data.status == "active";
+    }
+
+    function teamMemberDoc(teamId) {
+      return get(teamMemberPath(teamId, request.auth.uid)).data;
+    }
+
+    function isTeamAdmin(teamId) {
+      return isTeamMember(teamId) && teamMemberDoc(teamId).role == "admin";
+    }
+
+    function isTeamOwner(teamId) {
+      return isTeamMember(teamId) && teamMemberDoc(teamId).role == "owner";
+    }
+
+    function isTeamAdminOrOwner(teamId) {
+      return isTeamAdmin(teamId) || isTeamOwner(teamId);
+    }
+
+    /* ───────── WORKSPACE HELPERS (NEW SCHEMA) ───────── */
+
+    function wsMemberPath(teamId, wsId, uid) {
+      return /databases/$(database)/documents/teams/$(teamId)/workspaces/$(wsId)/workspaceMembers/$(uid);
+    }
+
+    function isWorkspaceMember(teamId, wsId) {
+      return isSignedIn()
+        && exists(wsMemberPath(teamId, wsId, request.auth.uid))
+        && get(wsMemberPath(teamId, wsId, request.auth.uid)).data.status == "active";
+    }
+
+    function workspaceRole(teamId, wsId) {
+      return get(wsMemberPath(teamId, wsId, request.auth.uid)).data.role;
+    }
+
+    function isWorkspaceAdmin(teamId, wsId) {
+      return isWorkspaceMember(teamId, wsId) && workspaceRole(teamId, wsId) == "admin";
+    }
+
+    function isWorkspaceOwner(teamId, wsId) {
+      return isWorkspaceMember(teamId, wsId) && workspaceRole(teamId, wsId) == "owner";
+    }
+
+    // Workspace permissions
+    function canWorkspaceCreateUpdate(teamId, wsId) {
+      return isAdmin()
+        || isWorkspaceOwner(teamId, wsId)
+        || isWorkspaceAdmin(teamId, wsId)
+        || isWorkspaceMember(teamId, wsId); // members can create/update
+    }
+
+    function canWorkspaceDelete(teamId, wsId) {
+      return isAdmin()
+        || isWorkspaceOwner(teamId, wsId)
+        || isWorkspaceAdmin(teamId, wsId);
+    }
+
+    /* ───────────────── TIERS ─────────────────
+       - Signed-in users can read tiers
+       - Only global admin can edit tiers
+    ────────────────────────────────────────── */
+
+    match /tiers/{tierId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    /* ───────────────── WIDGETS & BUNDLES CATALOG ─────────────────
+       Public catalog pages need to be readable without login.
+       Only global admin can edit.
+    ─────────────────────────────────────────────────────────────── */
+
+    match /widgets/{widgetId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /bundles/{bundleId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /* ───────────────── STRIPE (OPTIONAL) ─────────────────
+       If you store Stripe data under customers/{uid}/...
+    ─────────────────────────────────────────────────────── */
+
+    match /customers/{uid}/checkout_sessions/{sessionId} {
+      allow create: if isOwner(uid);
+      allow get, list: if isOwner(uid);
+      allow update, delete: if false;
+    }
+
+    match /customers/{uid}/subscriptions/{subId} {
+      allow get, list: if isOwner(uid);
+      allow create, update, delete: if false;
+    }
+
+    /* ───────────────── USERS ───────────────── */
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /* ───────────────── AI USAGE LOGS ───────────────── */
+
+    match /ai_usage/{logId} {
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid;
+
+      allow get, list: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow update, delete: if isAdmin();
+    }
+
+    /* ───────────────── DAILY USAGE SUBCOLLECTION ───────────────── */
+
+    match /users/{userId}/usage/{dayId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create, update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /* ───────────────── TEAMS (NEW) ───────────────── */
+
+    match /teams/{teamId} {
+
+      // team members can read/list their teams
+      allow get, list: if isAdmin() || isTeamMember(teamId);
+
+      // Create team: ownerUid == creator
+      allow create: if isAdmin()
+        || (
+          isSignedIn()
+          && hasString("name")
+          && hasString("ownerUid")
+          && request.resource.data.ownerUid == request.auth.uid
+        );
+
+      // Update team: team admin/owner or global admin
+      allow update: if isAdmin() || isTeamAdminOrOwner(teamId);
+
+      // Delete team: global admin only (avoid accidental deletes)
+      allow delete: if isAdmin();
+
+      /* ───────── TEAM MEMBERS ───────── */
+
+      match /members/{memberUid} {
+        allow get, list: if isAdmin() || isTeamMember(teamId);
+        allow create, update, delete: if isAdmin() || isTeamAdminOrOwner(teamId);
+      }
+
+      /* ───────── TEAM INVITES ───────── */
+
+      match /invites/{inviteId} {
+        allow get, list: if isAdmin() || isTeamAdminOrOwner(teamId);
+        allow create, update, delete: if isAdmin() || isTeamAdminOrOwner(teamId);
+      }
+
+      /* ───────── WORKSPACES (NEW) ───────── */
+
+      match /workspaces/{wsId} {
+        allow get, list: if isAdmin() || isTeamMember(teamId);
+
+        // manage workspaces at team level
+        allow create, update, delete: if isAdmin() || isTeamAdminOrOwner(teamId);
+
+        match /workspaceMembers/{memberUid} {
+          allow get, list: if isAdmin() || isTeamMember(teamId);
+          allow create, update, delete: if isAdmin() || isTeamAdminOrOwner(teamId);
+        }
+      }
+
+      /* ───────── TEAM-SCOPED ARTICLES ───────── */
+
+      match /articles/{docId} {
+        allow get, list: if isAdmin() || isTeamMember(teamId);
+
+        allow create: if isAdmin()
+          || (isTeamMember(teamId)
+              && validArticleWrite()
+              && ( !("userId" in request.resource.data) || request.resource.data.userId == request.auth.uid )
+              && ( !("uid" in request.resource.data) || request.resource.data.uid == request.auth.uid )
+              && ( !("teamId" in request.resource.data) || request.resource.data.teamId == teamId ));
+
+        allow update: if isAdmin()
+          || isTeamAdminOrOwner(teamId)
+          || (isTeamMember(teamId)
+              && validArticleWrite()
+              && ( !("userId" in request.resource.data) || request.resource.data.userId == request.auth.uid )
+              && ( !("uid" in request.resource.data) || request.resource.data.uid == request.auth.uid ));
+
+        allow delete: if isAdmin() || isTeamAdminOrOwner(teamId);
+      }
+
+      /* ───────── TEAM-SCOPED TEMPLATES ───────── */
+
+      match /templates/{templateId} {
+        allow get, list: if isAdmin() || isTeamMember(teamId);
+
+        allow create: if isAdmin()
+          || (isTeamMember(teamId)
+              && hasString("name")
+              && hasString("platform")
+              && hasString("body"));
+
+        allow update: if isAdmin() || isTeamAdminOrOwner(teamId) || isTeamMember(teamId);
+        allow delete: if isAdmin() || isTeamAdminOrOwner(teamId);
+      }
+
+      /* ───────── TEAM-SCOPED MEDIA ───────── */
+
+      match /media/{mediaId} {
+        allow get, list: if isAdmin() || isTeamMember(teamId);
+        allow create: if isAdmin() || isTeamMember(teamId);
+        allow update: if isAdmin() || isTeamAdminOrOwner(teamId) || isTeamMember(teamId);
+        allow delete: if isAdmin() || isTeamAdminOrOwner(teamId);
+      }
+    }
+
+    /* ───────────────── WORKFLOWS (TOP-LEVEL) ─────────────────
+       Docs must include: teamId, workspaceId
+    ────────────────────────────────────────── */
+
+    match /workflows/{workflowId} {
+      allow get, list: if isAdmin()
+        || (isSignedIn()
+            && ("teamId" in resource.data)
+            && ("workspaceId" in resource.data)
+            && isWorkspaceMember(resource.data.teamId, resource.data.workspaceId));
+
+      allow create: if isAdmin()
+        || (isSignedIn()
+            && hasString("teamId")
+            && hasString("workspaceId")
+            && canWorkspaceCreateUpdate(request.resource.data.teamId, request.resource.data.workspaceId));
+
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && ("teamId" in resource.data)
+            && ("workspaceId" in resource.data)
+            && canWorkspaceCreateUpdate(resource.data.teamId, resource.data.workspaceId));
+
+      allow delete: if isAdmin()
+        || (isSignedIn()
+            && ("teamId" in resource.data)
+            && ("workspaceId" in resource.data)
+            && canWorkspaceDelete(resource.data.teamId, resource.data.workspaceId));
+    }
+
+    /* ───────────────── LEGACY SUPPORT ───────────────── */
+
+    // Legacy: teamMembers/{teamId}:{uid}
+    match /teamMembers/{id} {
+      allow read: if isAdmin() || (isSignedIn() && id.matches('.*:' + request.auth.uid + '$'));
+      allow write: if isAdmin();
+    }
+
+    // Legacy: memberships/{teamId}:{workspaceId}:{uid}
+    match /memberships/{id} {
+      allow read: if isAdmin() || (isSignedIn() && id.matches('.*:' + request.auth.uid + '$'));
+      allow write: if isAdmin();
+    }
+
+    // Legacy: top-level workspaces
+    match /workspaces/{wsId} {
+      allow read: if isAdmin() || isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Legacy: top-level invites
+    match /invites/{inviteId} {
+      allow read: if isAdmin() || (isSignedIn() && (resource.data.email == request.auth.token.email || resource.data.inviteeUid == request.auth.uid));
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
+
+    // Legacy: top-level articles
+    match /articles/{docId} {
+      allow get, list: if isAdmin()
+        || (isSignedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isAdmin()
+        || (isSignedIn()
+            && (!('userId' in request.resource.data) || request.resource.data.userId == request.auth.uid)
+            && validArticleWrite());
+
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && resource.data.userId == request.auth.uid
+            && validArticleWrite());
+
+      allow delete: if isAdmin()
+        || (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    /* ───────────────── DEFAULT DENY ───────────────── */
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

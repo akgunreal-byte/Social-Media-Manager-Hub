@@ -1,0 +1,175 @@
+/* ============================================================
+   ANM LABS — DESIGN TOKENS SYSTEM
+============================================================ */
+
+/* ------------------------------------------------------------
+   CORE SCALE
+------------------------------------------------------------ */
+
+:root {
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+
+  /* Border radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-round: 999px;
+
+  /* Shadow system */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,.05);
+  --shadow-sm: 0 2px 6px rgba(0,0,0,.08);
+  --shadow-md: 0 6px 18px rgba(0,0,0,.12);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,.16);
+
+  /* Transition */
+  --ease: cubic-bezier(.4,0,.2,1);
+  --speed-fast: 120ms;
+  --speed-normal: 200ms;
+}
+
+/* ------------------------------------------------------------
+   COLOR TOKENS (ACCESSIBLE)
+------------------------------------------------------------ */
+
+/* LIGHT MODE */
+html[data-theme="light"],
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface2: #f1f4fa;
+
+  --foreground: #0b1220;
+  --muted: rgba(11,18,32,.65);
+
+  --primary: #2563eb;
+  --primary-soft: rgba(37,99,235,.12);
+
+  --border: rgba(11,18,32,.12);
+
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] {
+  --bg: #05070d;
+  --surface: #0c1020;
+  --surface2: #121735;
+
+  --foreground: #e5e9f5;
+  --muted: rgba(229,233,245,.65);
+
+  --primary: #60a5fa;
+  --primary-soft: rgba(96,165,250,.18);
+
+  --border: rgba(229,233,245,.12);
+
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #ef4444;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE TYPOGRAPHY SCALE
+------------------------------------------------------------ */
+
+:root {
+  --fs-xs: clamp(11px, 1vw, 12px);
+  --fs-sm: clamp(12px, 1.1vw, 13px);
+  --fs-md: clamp(14px, 1.2vw, 15px);
+  --fs-lg: clamp(16px, 1.4vw, 18px);
+  --fs-xl: clamp(20px, 2vw, 24px);
+  --fs-2xl: clamp(26px, 3vw, 32px);
+}
+
+/* ------------------------------------------------------------
+   ACCESSIBLE BASE STYLES
+------------------------------------------------------------ */
+
+html,
+body {
+  background: var(--bg);
+  color: var(--foreground);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+
+/* Improve focus visibility (WCAG) */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   COMMON UI PRIMITIVES
+------------------------------------------------------------ */
+
+.ui-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--speed-normal) var(--ease),
+    box-shadow var(--speed-normal) var(--ease);
+}
+
+.ui-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Buttons */
+
+.ui-btn {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--speed-fast) var(--ease);
+}
+
+.ui-btn:hover {
+  background: var(--surface2);
+}
+
+.ui-btn-primary {
+  background: var(--primary);
+  border-color: transparent;
+  color: #fff;
+}
+
+.ui-btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+/* Inputs */
+
+.ui-input,
+.ui-textarea {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+/* ------------------------------------------------------------
+   UTILITY SPACING CLASSES (OPTIONAL)
+------------------------------------------------------------ */
+
+/* (intentionally left empty for now) */

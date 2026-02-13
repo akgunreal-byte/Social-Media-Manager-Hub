@@ -1,0 +1,232 @@
+/* =========================================================
+   ANM LABS — TYPOGRAPHY SYSTEM
+========================================================= */
+
+:root {
+  /* Font families */
+  --font-heading: var(--font-spacegrotesk), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* Weights */
+  --weight-bold: 900;
+  --weight-semi: 700;
+  --weight-medium: 500;
+  --weight-regular: 400;
+
+  /* Font sizes (scale) */
+  --fs-page-title: 28px;
+  --fs-section-title: 18px;
+  --fs-body: 14px;
+  --fs-small: 12px;
+  --fs-tiny: 11px;
+
+  /* Line heights */
+  --lh-tight: 1.2;
+  --lh-normal: 1.45;
+  --lh-relaxed: 1.6;
+}
+
+/* =========================================================
+   GLOBAL DEFAULTS
+========================================================= */
+
+html,
+body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--foreground);
+}
+
+/* =========================================================
+   HEADINGS
+========================================================= */
+
+h1,
+h2,
+h3,
+.ui-page-title,
+.ui-section-title,
+.ui-card-title {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.ui-page-title,
+h1 {
+  font-size: var(--fs-page-title);
+  line-height: var(--lh-tight);
+  margin: 0 0 8px;
+}
+
+.ui-section-title,
+.ui-card-title,
+h2 {
+  font-size: var(--fs-section-title);
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+
+h3 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   BODY & TEXT
+========================================================= */
+
+p,
+li,
+label,
+input,
+textarea,
+button,
+.ui-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--lh-normal);
+}
+
+/* =========================================================
+   MUTED / SECONDARY
+========================================================= */
+
+.ui-muted {
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  opacity: 0.75;
+}
+
+/* =========================================================
+   SUBTITLES
+========================================================= */
+
+.ui-subtitle {
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.ui-label {
+  font-size: var(--fs-small);
+  font-weight: var(--weight-semi);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   QUOTES / CAPTIONS
+========================================================= */
+
+.ui-quote,
+.ui-caption,
+figcaption,
+blockquote {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   DASHBOARD TILES
+========================================================= */
+
+.dash-widgets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dash-widgets-small {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.ui-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.ui-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}
+
+.ui-tile-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.ui-tile-title {
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.ui-tile-desc {
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  opacity: .8;
+}
+
+.ui-tile-link {
+  font-size: var(--fs-tiny);
+  font-weight: var(--weight-bold);
+  letter-spacing: .4px;
+  color: var(--primary);
+}
+
+/* =========================================================
+   SIDEBAR / SETTINGS
+========================================================= */
+
+.dash-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ui-side-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+  font-size: 13px;
+  font-weight: var(--weight-semi);
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.ui-side-item:hover {
+  background: var(--surface2);
+  border-color: var(--primary);
+}
+
+.ui-side-open {
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  color: var(--primary);
+  opacity: .75;
+  white-space: nowrap;
+}
